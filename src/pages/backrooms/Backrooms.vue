@@ -210,6 +210,8 @@ const estiloRetrato = computed(() => {
 </template>
 
 <style scoped>
+@reference "tailwindcss";
+
 .mapa {
   background: radial-gradient(ellipse at 50% 0%, #481d38, transparent 45%), #110a11;
 }
@@ -218,9 +220,9 @@ const estiloRetrato = computed(() => {
   box-shadow: inset 0 0 0 5px #170a15, 0 0 0 4px #37172c;
   background: repeating-linear-gradient(130deg, #f8a5cc08 0 1px, transparent 1px 8px), #231020;
 }
-.puertas { align-content: start; }
+.puertas { @apply [align-content:start]; }
 @media (min-width: 1024px) {
-  .puertas { align-content: stretch; grid-auto-rows: minmax(3.75rem, 1fr); }
+  .puertas { @apply [align-content:stretch]; @apply [grid-auto-rows:minmax(3.75rem,_1fr)]; }
 }
 .puerta {
   border: 3px double #965f80;
@@ -242,95 +244,95 @@ const estiloRetrato = computed(() => {
 .panel h2 { color: var(--luz); }
 .visor { background: #100a10; }
 .visor::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  @apply absolute;
+  @apply [inset:0];
+  @apply pointer-events-none;
   box-shadow: inset 0 0 36px #130912a0;
   content: '';
 }
 .numero {
-  position: absolute;
-  z-index: 1;
-  right: .75rem;
-  bottom: .75rem;
+  @apply absolute;
+  @apply [z-index:1];
+  @apply [right:.75rem];
+  @apply [bottom:.75rem];
   border: 1px solid var(--luz);
   background: #150b16;
-  padding: .25rem .85rem;
+  @apply [padding:.25rem_.85rem];
   color: var(--luz);
   font: bold clamp(1.35rem, 4vw, 2.5rem) Georgia, serif;
 }
 
 .aparicion-miru {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: .75rem;
-  overflow: hidden;
-  padding: 0 clamp(.7rem, 4vw, 2rem) .75rem;
+  @apply flex;
+  @apply [align-items:flex-start];
+  @apply [justify-content:flex-end];
+  @apply [gap:.75rem];
+  @apply overflow-hidden;
+  @apply [padding:0_clamp(.7rem,_4vw,_2rem)_.75rem];
 }
 
 .aparicion-miru.lado-izquierdo {
-  flex-direction: row-reverse;
+  @apply [flex-direction:row-reverse];
 }
 
 .retrato-miru {
-  position: relative;
-  width: clamp(3.4rem, 9.2vw, 5rem);
-  aspect-ratio: var(--relacion-retrato, 1);
-  flex: 0 0 auto;
+  @apply relative;
+  @apply [width:clamp(3.4rem,_9.2vw,_5rem)];
+  @apply [aspect-ratio:var(--relacion-retrato,_1)];
+  @apply [flex:0_0_auto];
   animation: asomarse .38s ease-out both;
 }
 
 .retrato-miru img {
-  position: absolute;
-  top: var(--arriba-png, 0%);
-  left: var(--inicio-png, 0%);
-  width: var(--ancho-png, 100%);
-  max-width: none;
+  @apply absolute;
+  @apply [top:var(--arriba-png,_0%)];
+  @apply [left:var(--inicio-png,_0%)];
+  @apply [width:var(--ancho-png,_100%)];
+  @apply [max-width:none];
 }
 
 @media (min-width: 1024px) {
-  .retrato-miru { width: clamp(5.45rem, 7.85vw, 7.65rem); }
+  .retrato-miru { @apply [width:clamp(5.45rem,_7.85vw,_7.65rem)]; }
 }
 
 .bocadillo {
-  position: relative;
-  max-width: 30ch;
-  min-width: 0;
-  margin: clamp(.15rem, .6vw, .65rem) 0 .25rem;
+  @apply relative;
+  @apply [max-width:30ch];
+  @apply min-w-0;
+  @apply [margin:clamp(.15rem,_.6vw,_.65rem)_0_.25rem];
   border: 1px solid #ba7b9e;
   border-radius: .9rem;
-  padding: .65rem .85rem;
+  @apply [padding:.65rem_.85rem];
   color: #ffe7f4;
   background: #3b2034;
-  font-size: .95rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+  @apply [font-size:.95rem];
+  @apply [line-height:1.4];
+  @apply [overflow-wrap:anywhere];
 }
 
 .bocadillo strong {
-  display: block;
-  margin-bottom: .2rem;
+  @apply block;
+  @apply [margin-bottom:.2rem];
   color: #ffc0dc;
 }
 
 .bocadillo::after {
-  position: absolute;
-  right: -.3rem;
-  top: .85rem;
-  width: .55rem;
-  height: .55rem;
+  @apply absolute;
+  @apply [right:-.3rem];
+  @apply [top:.85rem];
+  @apply [width:.55rem];
+  @apply [height:.55rem];
   border-top: 1px solid #ba7b9e;
   border-right: 1px solid #ba7b9e;
   background: #3b2034;
-  transform: rotate(45deg);
+  @apply [transform:rotate(45deg)];
   content: '';
 }
 
 .lado-izquierdo .bocadillo::after {
-  right: auto;
-  left: -.3rem;
-  transform: rotate(225deg);
+  @apply [right:auto];
+  @apply [left:-.3rem];
+  @apply [transform:rotate(225deg)];
 }
 
 @keyframes asomarse {
@@ -343,7 +345,7 @@ const estiloRetrato = computed(() => {
 }
 
 .texto-nivel {
-  text-align: justify;
+  @apply [text-align:justify];
   hyphens: auto;
 }
 </style>

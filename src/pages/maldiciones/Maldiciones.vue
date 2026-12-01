@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { nextTick, reactive, ref } from 'vue'
+import { nextTick, reactive } from 'vue'
 import { RouterLink } from 'vue-router'
+import PaginacionCatalogo from '@/components/PaginacionCatalogo.vue'
+import { useCarrusel } from '@/composables/useCarrusel'
 
 const objetos = [
   [
@@ -434,10 +436,7 @@ const rituales = [
   }
 ]
 const fotosWarren = ['warren.jpg', 'warren2.jpg', 'warren3.jpg', 'warren4.jpg']
-const indiceWarren = ref(0)
-function pasarWarren(paso: number) {
-  indiceWarren.value = (indiceWarren.value + paso + fotosWarren.length) % fotosWarren.length
-}
+const { indice: indiceWarren, avanzar: pasarWarren } = useCarrusel(fotosWarren.length)
 const baseFotos = import.meta.env.BASE_URL + "maldiciones/"
 const miru = import.meta.env.BASE_URL + 'Miru/miru-mirando-abajo.png'
 const titulos = ['La vitrina de los Warren', 'Otros objetos malditos de alrededor del mundo']
@@ -506,11 +505,7 @@ function pasarPagina(libro: Libro, paso: number) {
         </div>
         <div class="retratos" aria-label="Fotografías de Ed y Lorraine Warren">
           <figure><img :src="baseFotos + fotosWarren[indiceWarren]" alt="Fotografía de Ed y Lorraine Warren" /></figure>
-          <div class="paginas">
-            <button type="button" aria-label="Foto anterior de los Warren" @click="pasarWarren(-1)">← Anterior</button>
-            <span aria-live="polite">{{ indiceWarren + 1 }} / {{ fotosWarren.length }}</span>
-            <button type="button" aria-label="Foto siguiente de los Warren" @click="pasarWarren(1)">Siguiente →</button>
-          </div>
+          <PaginacionCatalogo circular etiqueta="Fotografías de los Warren" :posicion="indiceWarren + 1" :total="fotosWarren.length" @cambiar="pasarWarren" />
         </div>
       </section>
 
@@ -561,11 +556,7 @@ function pasarPagina(libro: Libro, paso: number) {
                 <a :href="libro.objeto.url" target="_blank" rel="noopener noreferrer">{{ libro.objeto.fuente }} ↗</a>
               </div>
             </article>
-            <div class="paginas" aria-label="Páginas del catálogo">
-              <button type="button" :disabled="libro.activo === 0" @click="pasarPagina(libro, -1)">← Anterior</button>
-              <span>{{ libro.activo + 1 }} / {{ libro.piezas.length }}</span>
-              <button type="button" :disabled="libro.activo === libro.piezas.length - 1" @click="pasarPagina(libro, 1)">Siguiente →</button>
-            </div>
+            <PaginacionCatalogo :etiqueta="libro.titulo ?? 'Páginas del catálogo'" :posicion="libro.activo + 1" :total="libro.piezas.length" @cambiar="pasarPagina(libro, $event)" />
           </div>
 
         </div>
@@ -598,117 +589,116 @@ function pasarPagina(libro: Libro, paso: number) {
 </template>
 
 <style scoped>
+@reference "tailwindcss";
+
 .maldiciones {
-  min-height: 100vh;
-  padding: clamp(1.25rem, 5vw, 4rem);
+  @apply [min-height:100vh];
+  @apply [padding:clamp(1.25rem,_5vw,_4rem)];
   background: radial-gradient(ellipse at 50% 0, #401d2c 0, #1d1018 34%, #100a0e 70%);
   color: #f3d9e3;
   font-family: Georgia, serif;
 }
-.sala { max-width: 76rem; margin-inline: auto; }
-a, .enlaces button { color: #f2b5cd; text-decoration: underline; text-underline-offset: .25em; }
-.volver { font-size: .95rem; }
-.cabecera { text-align: center; margin: 2rem auto; padding: 1.6rem 0 2rem; border-block: 4px double #956079; }
-.cabecera h1 { font-size: clamp(2.6rem, 10vw, 7.5rem); line-height: 1; letter-spacing: -.055em; }
-.cabecera p { max-width: 63ch; margin: 1rem auto 0; line-height: 1.65; }
-.titulo-seccion { margin: 0 0 .85rem; font-size: clamp(1.55rem, 4vw, 2.4rem); }
-.vitrina { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.35rem; align-items: start; }
-.inventario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: 0; padding: .65rem; border: 4px double #94637a; list-style: none; background: #100a0e; }
-.inventario button { display: grid; place-content: center; gap: .5rem; width: 100%; min-height: 7rem; height: 100%; padding: .75rem; border: 1px solid #6b4055; background: linear-gradient(145deg, #39202b, #1d1118); color: inherit; text-align: center; font-size: clamp(.95rem, 2vw, 1.25rem); cursor: pointer; }
+.sala { @apply [max-width:76rem]; @apply mx-auto; }
+a, .enlaces button { color: #f2b5cd; @apply [text-decoration:underline]; @apply [text-underline-offset:.25em]; }
+.volver { @apply [font-size:.95rem]; }
+.cabecera { @apply text-center; @apply [margin:2rem_auto]; @apply [padding:1.6rem_0_2rem]; border-block: 4px double #956079; }
+.cabecera h1 { @apply [font-size:clamp(2.6rem,_10vw,_7.5rem)]; @apply [line-height:1]; @apply [letter-spacing:-.055em]; }
+.cabecera p { @apply [max-width:63ch]; @apply [margin:1rem_auto_0]; @apply [line-height:1.65]; }
+.titulo-seccion { @apply [margin:0_0_.85rem]; @apply [font-size:clamp(1.55rem,_4vw,_2.4rem)]; }
+.vitrina { @apply grid; @apply [grid-template-columns:minmax(0,_1fr)_minmax(0,_1.1fr)]; @apply [gap:1.35rem]; @apply items-start; }
+.inventario { @apply grid; @apply [grid-template-columns:repeat(2,_minmax(0,_1fr))]; @apply [gap:.55rem]; @apply [margin:0]; @apply [padding:.65rem]; border: 4px double #94637a; @apply [list-style:none]; background: #100a0e; }
+.inventario button { @apply grid; @apply [place-content:center]; @apply [gap:.5rem]; @apply w-full; @apply [min-height:7rem]; @apply h-full; @apply [padding:.75rem]; border: 1px solid #6b4055; background: linear-gradient(145deg, #39202b, #1d1118); color: inherit; @apply text-center; @apply [font-size:clamp(.95rem,_2vw,_1.25rem)]; @apply cursor-pointer; }
 .inventario button:hover, .inventario button[aria-current] { border-color: #efb3cb; background: linear-gradient(145deg, #6b354c, #351e2c); }
 .numero, .material { color: #e8acc5; font: .85rem ui-monospace, monospace; }
-.ficha { padding: clamp(1rem, 3vw, 2rem); background: #23141d; border: 1px solid #956079; box-shadow: inset 0 0 0 4px #160e14; }
-.ficha h3 { margin: .35rem 0 .8rem; font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.1; }
-.ficha h4 { margin: 1rem 0 .3rem; font-size: 1.15rem; color: #f2b5cd; }
-.ficha p:not(.material), .rituales p { margin: .4rem 0 .8rem; line-height: 1.65; }
-.miru { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; margin: 1rem 0; }
-.miru img { width: clamp(5rem, 15vw, 8rem); }
-.miru p { max-width: 28ch; padding: .7rem .85rem; border: 1px solid #956079; border-radius: .75rem .75rem 0 .75rem; background: #382130; }
-.rituales { padding-top: 1rem; border-top: 4px double #956079; }
-.rituales details { padding: .7rem .15rem; border-bottom: 1px solid #543347; }
-.rituales summary { color: #f1c3d6; font-weight: bold; cursor: pointer; }
-.enlaces { display: flex; flex-wrap: wrap; gap: .55rem 1rem; }
-.enlaces button { cursor: pointer; text-align: left; }
+.ficha { @apply [padding:clamp(1rem,_3vw,_2rem)]; background: #23141d; border: 1px solid #956079; box-shadow: inset 0 0 0 4px #160e14; }
+.ficha h3 { @apply [margin:.35rem_0_.8rem]; @apply [font-size:clamp(1.8rem,_4.5vw,_3rem)]; @apply [line-height:1.1]; }
+.ficha h4 { @apply [margin:1rem_0_.3rem]; @apply [font-size:1.15rem]; color: #f2b5cd; }
+.ficha p:not(.material), .rituales p { @apply [margin:.4rem_0_.8rem]; @apply [line-height:1.65]; }
+.miru { @apply flex; @apply items-center; @apply [justify-content:flex-end]; @apply [gap:.6rem]; @apply [margin:1rem_0]; }
+.miru img { @apply [width:clamp(5rem,_15vw,_8rem)]; }
+.miru p { @apply [max-width:28ch]; @apply [padding:.7rem_.85rem]; border: 1px solid #956079; border-radius: .75rem .75rem 0 .75rem; background: #382130; }
+.rituales { @apply [padding-top:1rem]; border-top: 4px double #956079; }
+.rituales details { @apply [padding:.7rem_.15rem]; border-bottom: 1px solid #543347; }
+.rituales summary { color: #f1c3d6; @apply [font-weight:bold]; @apply cursor-pointer; }
+.enlaces { @apply flex; @apply flex-wrap; @apply [gap:.55rem_1rem]; }
+.enlaces button { @apply cursor-pointer; @apply text-left; }
 :focus-visible { outline: 2px solid #ffc7df; outline-offset: 3px; }
-@media (max-width: 700px) { .vitrina { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .vitrina { @apply [grid-template-columns:minmax(0,_1fr)]; } }
 
-.vitrina { grid-template-columns: minmax(12rem, .7fr) minmax(0, 2.4fr); gap: 1.15rem; }
-.inventario { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-.inventario button { grid-template-columns: auto 1fr; place-content: normal; align-items: center; min-height: 3.25rem; text-align: left; }
-.libro { min-width: 0; border: 4px double #a16a80; background: #28151f; box-shadow: .35rem .4rem #180c13, .52rem .6rem #70475c; }
-.ficha { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(.8rem, 3vw, 2rem); margin: .35rem; padding: clamp(.85rem, 3vw, 1.7rem); background: linear-gradient(90deg, #25141e 49%, #1b1017 50%, #351f2b 51%); animation: abrir-ficha .24s ease-out; }
-.lamina { display: grid; align-content: center; justify-items: center; gap: .65rem; min-width: 0; margin: 0; padding: .8rem; border: 3px double #85576b; background: radial-gradient(ellipse at 40% 14%, #5f3549, #191018 68%); text-align: center; }
-.lamina img { width: 100%; max-height: 25rem; object-fit: contain; }
-.lamina figcaption { color: #e6bed0; font-size: .83rem; }
-.paginas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; padding: .7rem; }
-.paginas button { padding: .4rem .65rem; border: 1px solid #98627b; cursor: pointer; }
-.paginas button:disabled { opacity: .48; cursor: default; }
-.relato-ritual { margin: .7rem 0; padding: .65rem .85rem; border-left: 2px solid #b27892; background: #291923; }
+.vitrina { @apply [grid-template-columns:minmax(12rem,_.7fr)_minmax(0,_2.4fr)]; @apply [gap:1.15rem]; }
+.inventario { @apply [grid-template-columns:minmax(0,_1fr)]; @apply [gap:.3rem]; }
+.inventario button { @apply [grid-template-columns:auto_1fr]; @apply [place-content:normal]; @apply items-center; @apply [min-height:3.25rem]; @apply text-left; }
+.libro { @apply min-w-0; border: 4px double #a16a80; background: #28151f; box-shadow: .35rem .4rem #180c13, .52rem .6rem #70475c; }
+.ficha { @apply grid; @apply [grid-template-columns:minmax(0,_.9fr)_minmax(0,_1.1fr)]; @apply [gap:clamp(.8rem,_3vw,_2rem)]; @apply [margin:.35rem]; @apply [padding:clamp(.85rem,_3vw,_1.7rem)]; background: linear-gradient(90deg, #25141e 49%, #1b1017 50%, #351f2b 51%); animation: abrir-ficha .24s ease-out; }
+.lamina { @apply grid; @apply [align-content:center]; @apply [justify-items:center]; @apply [gap:.65rem]; @apply min-w-0; @apply [margin:0]; @apply [padding:.8rem]; border: 3px double #85576b; background: radial-gradient(ellipse at 40% 14%, #5f3549, #191018 68%); @apply text-center; }
+.lamina img { @apply w-full; @apply [max-height:25rem]; @apply object-contain; }
+.lamina figcaption { color: #e6bed0; @apply [font-size:.83rem]; }
+.relato-ritual { @apply [margin:.7rem_0]; @apply [padding:.65rem_.85rem]; border-left: 2px solid #b27892; background: #291923; }
 @keyframes abrir-ficha { from { opacity: .45; transform: translateX(.3rem); } to { opacity: 1; transform: none; } }
-@media (max-width: 850px) { .vitrina, .ficha { grid-template-columns: minmax(0, 1fr); } .inventario { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); } }
+@media (max-width: 850px) { .vitrina, .ficha { @apply [grid-template-columns:minmax(0,_1fr)]; } .inventario { @apply [grid-template-columns:repeat(auto-fit,_minmax(min(100%,_11rem),_1fr))]; } }
 @media (prefers-reduced-motion: reduce) { .ficha { animation: none; } }
 
-.libro { border: 1px solid #a47771; padding: .5rem; border-radius: .45rem .7rem .7rem .45rem; background: repeating-linear-gradient(0deg,#2c1720 0 2px,#311a23 2px 3px); box-shadow: inset 0 0 0 3px #160e14, .4rem .42rem #9a695c, .58rem .62rem #291821, 0 1.25rem 3rem #0008; }
+.libro { border: 1px solid #a47771; @apply [padding:.5rem]; border-radius: .45rem .7rem .7rem .45rem; background: repeating-linear-gradient(0deg,#2c1720 0 2px,#311a23 2px 3px); box-shadow: inset 0 0 0 3px #160e14, .4rem .42rem #9a695c, .58rem .62rem #291821, 0 1.25rem 3rem #0008; }
 .ficha { border: 1px solid #896056; background: linear-gradient(90deg, transparent 47%, #2f182869 49%, #281622b5 50%, #faf0dc44 51%, transparent 54%), radial-gradient(ellipse at center,#a87b72,#5b3544); color: #28151e; box-shadow: inset 0 0 2.3rem #3217239c; }
-.texto-ficha { min-width: 0; padding: .85rem; background: radial-gradient(ellipse at top,#f1d8ca,#d4ad9e); border: 3px double #885a59; }
+.texto-ficha { @apply min-w-0; @apply [padding:.85rem]; background: radial-gradient(ellipse at top,#f1d8ca,#d4ad9e); border: 3px double #885a59; }
 .texto-ficha h3 { font-family: 'Palatino Linotype', Georgia, serif; }
 .ficha h4, .texto-ficha .material, .texto-ficha a { color: #62263d; }
 .texto-ficha :focus-visible { outline-color: #62263d; }
 .lamina { background: radial-gradient(ellipse at 40% 14%, #452334, #1d1118 76%); border-color: #c49385; color: #f3d9e3; }
-.foto-principal { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; }
-.foto-principal img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.miniaturas { display: flex; gap: .55rem; }
-.miniaturas button { display: grid; justify-items: center; width: 4.1rem; padding: .25rem; border: 1px solid #a36d7d; color: #f3d9e3; cursor: pointer; }
+.foto-principal { @apply grid; @apply [place-items:center]; @apply w-full; @apply [aspect-ratio:4_/_5]; }
+.foto-principal img { @apply w-full; @apply h-full; @apply [min-height:0]; @apply object-contain; }
+.miniaturas { @apply flex; @apply [gap:.55rem]; }
+.miniaturas button { @apply grid; @apply [justify-items:center]; @apply [width:4.1rem]; @apply [padding:.25rem]; border: 1px solid #a36d7d; color: #f3d9e3; @apply cursor-pointer; }
 .miniaturas button[aria-pressed="true"] { border-color: #f5c2ae; background: #663b50; }
-.miniaturas img { width: 100%; height: 3rem; object-fit: contain; }
+.miniaturas img { @apply w-full; @apply [height:3rem]; @apply object-contain; }
 @media (max-width: 850px) { .ficha { background: radial-gradient(ellipse at center,#a87b72,#5b3544); } }
 
-.sala { max-width: 90rem; }
-.prologo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(1.15rem, 3vw, 2.5rem); margin-block: 0 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #26151e; border: 4px double #956079; }
-.prologo-texto h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; }
-.prologo-texto p { margin-block: .85rem; max-width: 62ch; line-height: 1.65; }
-.retratos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
-.retratos figure { margin: 0; padding: .3rem; background: #151016; border: 1px solid #956079; }
-.retratos img { display: block; width: 100%; aspect-ratio: 1.35; object-fit: contain; }
-.vitrina { grid-template-columns: minmax(0, 1fr); }
-.inventario { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-.ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; align-items: stretch; padding: 0; background: #b49185; }
-.lamina, .texto-ficha { min-width: 0; margin: 0; }
-.lamina { padding: clamp(1rem, 3vw, 2.25rem); border: 0; border-right: 1px solid #512d40; background: linear-gradient(90deg, transparent 90%, #100910a0), radial-gradient(ellipse at 42% 25%, #49293b, #1d1118 80%); }
-.texto-ficha { padding: clamp(1.25rem, 3.5vw, 3rem); border: 0; background: linear-gradient(90deg, #642f424d, transparent 9%), radial-gradient(ellipse at top, #f1d8ca, #d4ad9e); overflow-wrap: anywhere; }
-.texto-ficha h3 { font-size: clamp(1.9rem, 4vw, 3.4rem); }
-.foto-principal { aspect-ratio: auto; height: clamp(18rem, 36vw, 32rem); }
-.foto-principal img { max-height: 100%; }
+.sala { @apply [max-width:90rem]; }
+.prologo { @apply grid; @apply [grid-template-columns:minmax(0,_.9fr)_minmax(0,_1.1fr)]; @apply items-start; @apply [gap:clamp(1.15rem,_3vw,_2.5rem)]; @apply [margin-block:0_2.5rem]; @apply [padding:clamp(1rem,_3vw,_2rem)]; background: #26151e; border: 4px double #956079; }
+.prologo-texto h2 { @apply [font-size:clamp(1.9rem,_4vw,_3rem)]; @apply [line-height:1.1]; }
+.prologo-texto p { @apply [margin-block:.85rem]; @apply [max-width:62ch]; @apply [line-height:1.65]; }
+.retratos { @apply grid; @apply [grid-template-columns:repeat(2,_minmax(0,_1fr))]; @apply [gap:.55rem]; }
+.retratos figure { @apply [margin:0]; @apply [padding:.3rem]; background: #151016; border: 1px solid #956079; }
+.retratos img { @apply block; @apply w-full; @apply [aspect-ratio:1.35]; @apply object-contain; }
+.vitrina { @apply [grid-template-columns:minmax(0,_1fr)]; }
+.inventario { @apply [grid-template-columns:repeat(auto-fit,_minmax(min(100%,_12rem),_1fr))]; }
+.ficha { @apply [grid-template-columns:repeat(2,_minmax(0,_1fr))]; @apply [gap:0]; @apply items-stretch; @apply [padding:0]; background: #b49185; }
+.lamina, .texto-ficha { @apply min-w-0; @apply [margin:0]; }
+.lamina { @apply [padding:clamp(1rem,_3vw,_2.25rem)]; border: 0; border-right: 1px solid #512d40; background: linear-gradient(90deg, transparent 90%, #100910a0), radial-gradient(ellipse at 42% 25%, #49293b, #1d1118 80%); }
+.texto-ficha { @apply [padding:clamp(1.25rem,_3.5vw,_3rem)]; border: 0; background: linear-gradient(90deg, #642f424d, transparent 9%), radial-gradient(ellipse at top, #f1d8ca, #d4ad9e); @apply [overflow-wrap:anywhere]; }
+.texto-ficha h3 { @apply [font-size:clamp(1.9rem,_4vw,_3.4rem)]; }
+.foto-principal { @apply [aspect-ratio:auto]; @apply [height:clamp(18rem,_36vw,_32rem)]; }
+.foto-principal img { @apply [max-height:100%]; }
 @media (max-width: 760px) {
-  .prologo, .ficha { grid-template-columns: minmax(0, 1fr); }
+  .prologo, .ficha { @apply [grid-template-columns:minmax(0,_1fr)]; }
   .lamina { border-right: 0; border-bottom: 1px solid #512d40; }
-  .foto-principal { height: clamp(16rem, 65vw, 27rem); }
+  .foto-principal { @apply [height:clamp(16rem,_65vw,_27rem)]; }
 }
 
-.prologo h3 { margin-top: 1.15rem; color: #f1bdce; font-size: 1.3rem; }
-.retratos { display: block; min-width: 0; }
-.retratos img { aspect-ratio: 1; background: #100a0e; }
-.libro .ficha { position: relative; border: 0; border-radius: .55rem; background: #d6ad9e; box-shadow: 0 3px #8f6157, 0 5px #4c2937, 0 7px #ad8170; }
-.libro .ficha::after { content: ''; position: absolute; inset: 0 auto 0 50%; width: 1px; background: #3d2029; box-shadow: 0 0 .7rem .2rem #40263080; pointer-events: none; }
+.prologo h3 { @apply [margin-top:1.15rem]; color: #f1bdce; @apply [font-size:1.3rem]; }
+.retratos { @apply block; @apply min-w-0; }
+.retratos img { @apply [aspect-ratio:1]; background: #100a0e; }
+.libro .ficha { @apply relative; border: 0; border-radius: .55rem; background: #d6ad9e; box-shadow: 0 3px #8f6157, 0 5px #4c2937, 0 7px #ad8170; }
+.libro .ficha::after { content: ''; @apply absolute; @apply [inset:0_auto_0_50%]; @apply [width:1px]; background: #3d2029; box-shadow: 0 0 .7rem .2rem #40263080; @apply pointer-events-none; }
 .libro .lamina { border: 0; background: linear-gradient(90deg, transparent 86%, #391f2bb3), radial-gradient(ellipse at 38% 30%, #fae3cf, #ba8e80); color: #3b2029; }
 .libro .lamina figcaption { color: #4a222e; }
 .libro .foto-principal { background: #21131a; border: 3px double #956079; }
-.libro .texto-ficha { min-width: 0; padding-inline-start: clamp(1.5rem, 4vw, 3.3rem); overflow-wrap: break-word; }
+.libro .texto-ficha { @apply min-w-0; @apply [padding-inline-start:clamp(1.5rem,_4vw,_3.3rem)]; @apply [overflow-wrap:break-word]; }
 .libro .miniaturas button { background: #2b1721; }
 .libro .miniaturas button[aria-pressed="true"] { background: #663b50; }
-.vitrina .inventario { margin-top: .55rem; }
-@media (max-width: 760px) { .libro .ficha::after { display: none; } }
-.coleccion + .coleccion { margin-block-start: 2.8rem; }
+.vitrina .inventario { @apply [margin-top:.55rem]; }
+@media (max-width: 760px) { .libro .ficha::after { @apply hidden; } }
+.coleccion + .coleccion { @apply [margin-block-start:2.8rem]; }
 .libro .lamina figcaption a { color: #62263d; }
-.nota-coleccion { margin-block: 0 1rem; color: #efd1dc; }
-.miniaturas { flex-wrap: wrap; justify-content: center; }
+.nota-coleccion { @apply [margin-block:0_1rem]; color: #efd1dc; }
+.miniaturas { @apply flex-wrap; @apply justify-center; }
 
-.titulo-catalogo { text-align: center; margin-block: 0 1.15rem; text-wrap: balance; }
-.prologo .titulo-prologo { margin-top: 0; color: #f3d9e3; font-size: clamp(1.45rem, 3vw, 2rem); }
-.titulo-casos { margin-top: 1.15rem; color: #f1bdce; font-size: 1.25rem; }
-.vitrina .inventario { margin: 0 0 .45rem; }
-.nota-coleccion { text-align: center; }
+.titulo-catalogo { @apply text-center; @apply [margin-block:0_1.15rem]; @apply [text-wrap:balance]; }
+.prologo .titulo-prologo { @apply [margin-top:0]; color: #f3d9e3; @apply [font-size:clamp(1.45rem,_3vw,_2rem)]; }
+.titulo-casos { @apply [margin-top:1.15rem]; color: #f1bdce; @apply [font-size:1.25rem]; }
+.vitrina .inventario { @apply [margin:0_0_.45rem]; }
+.nota-coleccion { @apply text-center; }
 
-.introduccion-warren { max-width: 70ch; margin: -.25rem auto 1.3rem; text-align: center; line-height: 1.65; }
-.rituales details > p, .rituales .relato-ritual { max-width: 74ch; }
+.introduccion-warren { @apply [max-width:70ch]; @apply [margin:-.25rem_auto_1.3rem]; @apply text-center; @apply [line-height:1.65]; }
+.rituales details > p, .rituales .relato-ritual { @apply [max-width:74ch]; }
 </style>

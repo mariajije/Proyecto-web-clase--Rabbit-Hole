@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import PaginacionCatalogo from '@/components/PaginacionCatalogo.vue'
+import { useCarrusel } from '@/composables/useCarrusel'
 
 const grupos = ['Audios y llamadas', 'Vídeos y cámaras', 'Rincones de internet']
 const fichas = [
@@ -236,7 +238,7 @@ const titulo = ref<HTMLHeadingElement>()
 const audio = ref<HTMLAudioElement>()
 const reproduciendo = ref(false)
 const volumen = ref(25)
-const fotoActiva = ref(0)
+const { indice: fotoActiva, avanzar: avanzarFoto, reiniciar: reiniciarFotos } = useCarrusel(fotos.length)
 const fotoConError = ref(false)
 const foto = computed(() => fotos[fotoActiva.value]!)
 const tiempo = ref(0)
@@ -264,7 +266,7 @@ async function abrir(id: string) {
   error.value = false
   confirmar.value = false
   cargarVideo.value = false
-  fotoActiva.value = 0
+  reiniciarFotos()
   fotoConError.value = false
   await nextTick()
   titulo.value?.focus()
@@ -292,7 +294,7 @@ function actualizarVolumen(evento: Event) {
 
 function moverFoto(paso: number) {
   fotoConError.value = false
-  fotoActiva.value = (fotoActiva.value + paso + fotos.length) % fotos.length
+  avanzarFoto(paso)
 }
 
 function actualizarAudio(evento: Event) {
@@ -380,11 +382,7 @@ function reloj(segundos: number) {
                 <a :href="foto.fuente" target="_blank" rel="noopener noreferrer">Ver foto original y crédito ↗</a>
               </figcaption>
             </figure>
-            <div class="fotos-controles">
-              <button type="button" @click="moverFoto(-1)">← Anterior</button>
-              <span aria-live="polite">{{ fotoActiva + 1 }} / {{ fotos.length }}</span>
-              <button type="button" @click="moverFoto(1)">Siguiente →</button>
-            </div>
+            <PaginacionCatalogo circular etiqueta="Fotografías del expediente" :posicion="fotoActiva + 1" :total="fotos.length" @cambiar="moverFoto" />
           </div>
           <p v-if="cargarVideo && ficha.group === 0" class="fecha">Puedes ajustar el volumen en el reproductor de YouTube.</p>
           <p v-if="error" role="status">El reproductor no pudo cargar el archivo. Puedes abrirlo en la fuente.</p>
@@ -416,52 +414,53 @@ function reloj(segundos: number) {
 </template>
 
 <style scoped>
-.archivo { min-height: 100vh; background: radial-gradient(ellipse at top, #321b28, #100b10 60%); color: #f4dae5; padding: clamp(1rem, 4vw, 4rem); }
-.mesa { max-width: 85rem; margin-inline: auto; }
-.regreso, a { color: inherit; text-decoration: underline; text-underline-offset: .24em; }
-.cabecera { text-align: center; margin: 2rem 0; border-block: 3px double #9e647e; padding: 1.25rem 0 1.6rem; }
-.cabecera h1 { font: bold clamp(2.7rem, 8vw, 7rem)/.98 Georgia, serif; margin: .15em 0; }
-.cabecera p { max-width: 65ch; margin: 1rem auto 0; }
-.archivador { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3.4fr); align-items: start; }
-nav { background: #21141d; border: 1px solid #71465b; padding: 1rem; }
-nav section + section { margin-top: 1.25rem; }
-nav h2 { color: #efaeca; font: 600 .8rem/1.4 ui-monospace, monospace; text-transform: uppercase; margin-bottom: .4rem; }
-button { cursor: pointer; border: 1px solid currentColor; padding: .48rem .7rem; }
-nav button { border: 0; display: block; width: 100%; text-align: left; border-inline-start: 2px solid transparent; }
+@reference "tailwindcss";
+
+.archivo { @apply [min-height:100vh]; background: radial-gradient(ellipse at top, #321b28, #100b10 60%); color: #f4dae5; @apply [padding:clamp(1rem,_4vw,_4rem)]; }
+.mesa { @apply [max-width:85rem]; @apply mx-auto; }
+.regreso, a { color: inherit; @apply [text-decoration:underline]; @apply [text-underline-offset:.24em]; }
+.cabecera { @apply text-center; @apply [margin:2rem_0]; border-block: 3px double #9e647e; @apply [padding:1.25rem_0_1.6rem]; }
+.cabecera h1 { font: bold clamp(2.7rem, 8vw, 7rem)/.98 Georgia, serif; @apply [margin:.15em_0]; }
+.cabecera p { @apply [max-width:65ch]; @apply [margin:1rem_auto_0]; }
+.archivador { @apply grid; @apply [grid-template-columns:minmax(13rem,_1fr)_minmax(0,_3.4fr)]; @apply items-start; }
+nav { background: #21141d; border: 1px solid #71465b; @apply [padding:1rem]; }
+nav section + section { @apply [margin-top:1.25rem]; }
+nav h2 { color: #efaeca; font: 600 .8rem/1.4 ui-monospace, monospace; @apply [text-transform:uppercase]; @apply [margin-bottom:.4rem]; }
+button { @apply cursor-pointer; border: 1px solid currentColor; @apply [padding:.48rem_.7rem]; }
+nav button { border: 0; @apply block; @apply w-full; @apply text-left; border-inline-start: 2px solid transparent; }
 nav button[aria-current], nav button:hover { background: #482439; border-inline-start-color: #efaccd; }
 button:focus-visible, a:focus-visible, h2:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.documento { position: relative; background: repeating-linear-gradient(0deg, #71465b0b 0 1px, transparent 1px 5px), #e9cad3; color: #27151f; border: 1px solid #ab6e86; padding: clamp(1rem, 4vw, 3rem); box-shadow: 5px 5px #4f3042, 9px 9px #301c29; }
-.clip-documento { position: absolute; top: -.8rem; right: 1.25rem; width: 1.1rem; height: 2.15rem; border: 2px solid #816273; border-bottom-color: #513b48; border-radius: .65rem; transform: rotate(12deg); box-shadow: 1px 2px 3px #27151f44, inset 1px 0 #fff2f8; pointer-events: none; }
-.clip-documento::after { content: ""; position: absolute; inset: .23rem .13rem .16rem .15rem; border: 2px solid #a38295; border-top-color: transparent; border-radius: .45rem; }
-.documento > .fecha { padding-inline-end: 2rem; }
-.documento h2 { font: bold clamp(2rem, 4.4vw, 4.5rem)/1.02 Georgia, serif; margin: .3em 0; overflow-wrap: break-word; }
-.documento h3 { font: bold 1.35rem Georgia, serif; margin-top: 1.5rem; }
-.documento p { max-width: 76ch; margin-block: .65rem; line-height: 1.65; }
+.documento { @apply relative; background: repeating-linear-gradient(0deg, #71465b0b 0 1px, transparent 1px 5px), #e9cad3; color: #27151f; border: 1px solid #ab6e86; @apply [padding:clamp(1rem,_4vw,_3rem)]; box-shadow: 5px 5px #4f3042, 9px 9px #301c29; }
+.clip-documento { @apply absolute; @apply [top:-.8rem]; @apply [right:1.25rem]; @apply [width:1.1rem]; @apply [height:2.15rem]; border: 2px solid #816273; border-bottom-color: #513b48; border-radius: .65rem; @apply [transform:rotate(12deg)]; box-shadow: 1px 2px 3px #27151f44, inset 1px 0 #fff2f8; @apply pointer-events-none; }
+.clip-documento::after { content: ""; @apply absolute; @apply [inset:.23rem_.13rem_.16rem_.15rem]; border: 2px solid #a38295; border-top-color: transparent; border-radius: .45rem; }
+.documento > .fecha { @apply [padding-inline-end:2rem]; }
+.documento h2 { font: bold clamp(2rem, 4.4vw, 4.5rem)/1.02 Georgia, serif; @apply [margin:.3em_0]; @apply [overflow-wrap:break-word]; }
+.documento h3 { font: bold 1.35rem Georgia, serif; @apply [margin-top:1.5rem]; }
+.documento p { @apply [max-width:76ch]; @apply [margin-block:.65rem]; @apply [line-height:1.65]; }
 .fecha, .tiempo { font: 600 .83rem ui-monospace, monospace; }
-.reproductor, .visor { background: #21131d; color: #f4dae5; margin: 1.25rem 0 .55rem; }
-.reproductor { padding: 1rem; }
-.onda { display: flex; gap: .8rem; align-items: center; }
-.barras { display: flex; align-items: center; gap: 2px; flex: 1; height: 3rem; }
-.barras span { flex: 1; background: #ae7896; border-radius: 2px; }
+.reproductor, .visor { background: #21131d; color: #f4dae5; @apply [margin:1.25rem_0_.55rem]; }
+.reproductor { @apply [padding:1rem]; }
+.onda { @apply flex; @apply [gap:.8rem]; @apply items-center; }
+.barras { @apply flex; @apply items-center; @apply [gap:2px]; @apply [flex:1]; @apply [height:3rem]; }
+.barras span { @apply [flex:1]; background: #ae7896; border-radius: 2px; }
 .barras .pasada { background: #ffd3eb; }
-.reproductor input { width: 100%; accent-color: #f8aacc; }
-.mandos-audio { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
-.mandos-audio label { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; font-size: .85rem; }
-.mandos-audio input { grid-column: 1 / -1; }
-.galeria { margin-block: 1.25rem; padding: 1rem; background: #21131d; color: #f4dae5; }
-.galeria figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
-.galeria img { display: block; width: 100%; max-height: 28rem; object-fit: contain; }
-.galeria figcaption h3 { margin-top: .35rem; }
-.fotos-controles { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; margin-top: 1rem; }
-@media (max-width: 700px) { .galeria figure { grid-template-columns: minmax(0, 1fr); } }
-.visor > button { margin: 1rem; }
-video, iframe { width: 100%; display: block; border: 0; }
-video { max-height: 32rem; }
-iframe { aspect-ratio: 16 / 9; }
-.aviso { margin: 1.3rem 0; border-left: 3px solid #863956; padding: .75rem 1rem; background: #dcb1c1; }
-.miru { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; }
-.miru p { border: 1px solid #a96b85; border-radius: .85rem .85rem 0 .85rem; background: #f5dfe7; padding: .65rem .85rem; max-width: 25ch; }
-.miru img { width: clamp(5rem, 12vw, 8rem); }
-footer { margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid #9e647e; }
-@media (max-width: 700px) { .archivador { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+.reproductor input { @apply w-full; accent-color: #f8aacc; }
+.mandos-audio { @apply flex; @apply flex-wrap; @apply justify-between; @apply items-center; @apply [gap:.75rem]; }
+.mandos-audio label { @apply grid; @apply [grid-template-columns:1fr_auto]; @apply [column-gap:1rem]; @apply [font-size:.85rem]; }
+.mandos-audio input { @apply [grid-column:1_/_-1]; }
+.galeria { @apply [margin-block:1.25rem]; @apply [padding:1rem]; background: #21131d; color: #f4dae5; }
+.galeria figure { @apply grid; @apply [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)]; @apply [gap:1rem]; @apply items-center; }
+.galeria img { @apply block; @apply w-full; @apply [max-height:28rem]; @apply object-contain; }
+.galeria figcaption h3 { @apply [margin-top:.35rem]; }
+@media (max-width: 700px) { .galeria figure { @apply [grid-template-columns:minmax(0,_1fr)]; } }
+.visor > button { @apply [margin:1rem]; }
+video, iframe { @apply w-full; @apply block; border: 0; }
+video { @apply [max-height:32rem]; }
+iframe { @apply [aspect-ratio:16_/_9]; }
+.aviso { @apply [margin:1.3rem_0]; border-left: 3px solid #863956; @apply [padding:.75rem_1rem]; background: #dcb1c1; }
+.miru { @apply flex; @apply items-center; @apply [justify-content:flex-end]; @apply [gap:.55rem]; }
+.miru p { border: 1px solid #a96b85; border-radius: .85rem .85rem 0 .85rem; background: #f5dfe7; @apply [padding:.65rem_.85rem]; @apply [max-width:25ch]; }
+.miru img { @apply [width:clamp(5rem,_12vw,_8rem)]; }
+footer { @apply [margin-top:1.5rem]; @apply [padding-top:.75rem]; border-top: 1px solid #9e647e; }
+@media (max-width: 700px) { .archivador { @apply [grid-template-columns:minmax(0,_1fr)]; @apply [gap:1rem]; } }
 </style>

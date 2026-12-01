@@ -139,9 +139,11 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 </template>
 
 <style scoped>
+@reference "tailwindcss";
+
 .escritorio {
-  min-height: 100dvh;
-  padding: clamp(.75rem, 2.2vw, 2rem);
+  @apply [min-height:100dvh];
+  @apply [padding:clamp(.75rem,_2.2vw,_2rem)];
   color: #ffe7f2;
   background:
     radial-gradient(ellipse at 50% 0%, #4a20389c, transparent 58%),
@@ -149,12 +151,12 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 }
 
 .ventana {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 108rem;
-  margin-inline: auto;
-  overflow: hidden;
+  @apply flex;
+  @apply flex-col;
+  @apply w-full;
+  @apply [max-width:108rem];
+  @apply mx-auto;
+  @apply overflow-hidden;
   border: 2px solid #f1b0cb;
   border-radius: 1rem;
   background: #1c111c;
@@ -162,11 +164,11 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 }
 
 .barra {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  padding: .7rem clamp(.9rem, 4vw, 2rem);
+  @apply flex;
+  @apply items-center;
+  @apply justify-between;
+  @apply [gap:.75rem];
+  @apply [padding:.7rem_clamp(.9rem,_4vw,_2rem)];
   border-bottom: 1px solid #592d47;
   color: #ffe0ed;
   background: linear-gradient(#69405a, #3f2236 52%, #251321);
@@ -174,62 +176,62 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 
 .barra h1 {
   font: bold clamp(2rem, 6vw, 4rem)/1 Georgia, serif;
-  letter-spacing: -.05em;
-  text-align: center;
+  @apply [letter-spacing:-.05em];
+  @apply text-center;
   text-shadow: 0 2px #140914;
 }
 
-.marca { font-size: clamp(1.15rem, 4vw, 2rem); }
-.marca:last-child { transform: scaleX(-1); }
+.marca { @apply [font-size:clamp(1.15rem,_4vw,_2rem)]; }
+.marca:last-child { @apply [transform:scaleX(-1)]; }
 
 .encaje {
-  height: 1.1rem;
+  @apply [height:1.1rem];
   background:
     radial-gradient(circle at 50% 60%, #efadca 0 1px, transparent 2px) 0 0 / 14px 11px,
     radial-gradient(ellipse at 50% 0%, transparent 0 30%, #d69ab7 32% 40%, #21111e 42% 64%, transparent 66%) 0 0 / 14px 100%,
     #170d17;
 }
 
-.encaje.final { transform: scaleY(-1); }
+.encaje.final { @apply [transform:scaleY(-1)]; }
 
 .interior {
-  display: grid;
-  flex: 1;
-  gap: clamp(.75rem, 1.4vw, 1.5rem);
-  padding: clamp(.75rem, 2vw, 2rem);
+  @apply grid;
+  @apply [flex:1];
+  @apply [gap:clamp(.75rem,_1.4vw,_1.5rem)];
+  @apply [padding:clamp(.75rem,_2vw,_2rem)];
   background: radial-gradient(circle, #c184a22e 1px, transparent 1.5px) 0 0 / 12px 12px, #1a101c;
 }
 
 .perfil {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  @apply flex;
+  @apply flex-col;
+  @apply items-center;
+  @apply justify-center;
   border: 4px double #aa6285;
-  padding: clamp(1rem, 2.75vw, 2.5rem);
-  text-align: center;
+  @apply [padding:clamp(1rem,_2.75vw,_2.5rem)];
+  @apply text-center;
   color: #f3cbdf;
   background: radial-gradient(ellipse at center, #4a243e, transparent 72%), repeating-linear-gradient(90deg, #211421 0 12px, #2b192a 12px 24px);
 }
 
 .camafeo {
-  display: grid;
-  place-items: center;
-  width: min(100%, clamp(10rem, 18vw, 17rem));
-  aspect-ratio: 1;
-  margin: 0 auto;
+  @apply grid;
+  @apply [place-items:center];
+  @apply [width:min(100%,_clamp(10rem,_18vw,_17rem))];
+  @apply [aspect-ratio:1];
+  @apply [margin:0_auto];
   border: 4px double #9a506f;
   border-radius: 50%;
   background: radial-gradient(#8c4c6a, #3d2037);
 }
 
-.camafeo img { width: 76%; }
-.perfil h2 { margin-top: .7rem; font: italic bold 2rem Georgia, serif; }
-.perfil p { max-width: 25ch; margin-top: .7rem; font-size: 1rem; line-height: 1.5; }
+.camafeo img { @apply [width:76%]; }
+.perfil h2 { @apply [margin-top:.7rem]; font: italic bold 2rem Georgia, serif; }
+.perfil p { @apply [max-width:25ch]; @apply [margin-top:.7rem]; @apply [font-size:1rem]; @apply [line-height:1.5]; }
 
-.archivo { display: flex; flex-direction: column; min-width: 0; border: 1px solid #a46786; background: #120c16; }
+.archivo { @apply flex; @apply flex-col; @apply min-w-0; border: 1px solid #a46786; background: #120c16; }
 .archivo > h2 {
-  padding: .65rem 1rem;
+  @apply [padding:.65rem_1rem];
   border-bottom: 1px solid #a46786;
   color: #ffd6e8;
   background: linear-gradient(#532d45, #2a1729);
@@ -237,21 +239,21 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 }
 
 .pestanas {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .25rem;
-  padding: .5rem;
+  @apply grid;
+  @apply [grid-template-columns:repeat(2,_minmax(0,_1fr))];
+  @apply [gap:.25rem];
+  @apply [padding:.5rem];
   background: #130b15;
 }
 
 .pestanas button {
   border: 1px solid #a76a88;
   border-radius: .4rem .4rem .1rem .1rem;
-  padding: .55rem .3rem;
+  @apply [padding:.55rem_.3rem];
   color: #ffdfed;
   background: linear-gradient(#533047, #2c1929);
   font: bold .86rem/1.15 Georgia, serif;
-  overflow-wrap: anywhere;
+  @apply [overflow-wrap:anywhere];
 }
 
 .pestanas button:hover { background: #663753; }
@@ -259,52 +261,52 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 .pestanas button:focus-visible { outline: 2px solid #fff0f7; outline-offset: 1px; }
 
 .ficha {
-  flex: 1;
-  min-height: 14rem;
-  margin: clamp(.65rem, 1.3vw, 1.3rem);
-  padding: clamp(1rem, 3vw, 2.8rem);
+  @apply [flex:1];
+  @apply [min-height:14rem];
+  @apply [margin:clamp(.65rem,_1.3vw,_1.3rem)];
+  @apply [padding:clamp(1rem,_3vw,_2.8rem)];
   border: 4px double #9e5e80;
   background: radial-gradient(ellipse at 100% 0%, #422238, transparent 62%), #1d1120;
 }
 
-.categoria { color: #f4aacb; font-size: .8rem; font-weight: 700; }
-.ficha h3 { margin-top: .35rem; color: #ffd8e9; font: bold clamp(1.5rem, 4vw, 2.5rem)/1.1 Georgia, serif; }
-.descripcion { margin-top: .7rem; max-width: 45ch; line-height: 1.6; }
+.categoria { color: #f4aacb; @apply [font-size:.8rem]; @apply [font-weight:700]; }
+.ficha h3 { @apply [margin-top:.35rem]; color: #ffd8e9; font: bold clamp(1.5rem, 4vw, 2.5rem)/1.1 Georgia, serif; }
+.descripcion { @apply [margin-top:.7rem]; @apply [max-width:45ch]; @apply [line-height:1.6]; }
 
-.remate { text-align: center; color: #f8b8d4; background: linear-gradient(#4e2941, #271525); font-size: 1.25rem; }
+.remate { @apply text-center; color: #f8b8d4; background: linear-gradient(#4e2941, #271525); @apply [font-size:1.25rem]; }
 
 @media (min-width: 720px) {
-  .ventana { min-height: calc(100dvh - 2 * clamp(.75rem, 2.2vw, 2rem)); }
-  .interior { grid-template-columns: minmax(12rem, 27%) minmax(0, 1fr); }
-  .pestanas button { min-height: 4rem; }
-  .pestanas { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ventana { @apply [min-height:calc(100dvh_-_2_*_clamp(.75rem,_2.2vw,_2rem))]; }
+  .interior { @apply [grid-template-columns:minmax(12rem,_27%)_minmax(0,_1fr)]; }
+  .pestanas button { @apply [min-height:4rem]; }
+  .pestanas { @apply [grid-template-columns:repeat(5,_minmax(0,_1fr))]; }
 }
 
 .barra h1,
 .ficha h3 {
-  text-wrap: balance;
+  @apply [text-wrap:balance];
 }
 
 .archivo > h2 em {
   color: #ffc5df;
-  font-weight: inherit;
+  @apply [font-weight:inherit];
 }
 
 .archivo > h2 {
-  padding: .85rem clamp(1rem, 3vw, 2rem);
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
-  letter-spacing: -.025em;
+  @apply [padding:.85rem_clamp(1rem,_3vw,_2rem)];
+  @apply [font-size:clamp(1.6rem,_3vw,_2.5rem)];
+  @apply [letter-spacing:-.025em];
 }
 
 .pestanas {
-  gap: .45rem;
-  padding: .65rem;
+  @apply [gap:.45rem];
+  @apply [padding:.65rem];
 }
 
 .pestanas button {
-  padding: .65rem .4rem;
-  font-size: .95rem;
-  text-wrap: balance;
+  @apply [padding:.65rem_.4rem];
+  @apply [font-size:.95rem];
+  @apply [text-wrap:balance];
 }
 
 .pestanas button[aria-pressed='true'] {
@@ -312,10 +314,10 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 }
 
 .ficha::before {
-  display: block;
-  width: min(100%, 8rem);
-  height: .4rem;
-  margin-bottom: .9rem;
+  @apply block;
+  @apply [width:min(100%,_8rem)];
+  @apply [height:.4rem];
+  @apply [margin-bottom:.9rem];
   border-block: 1px solid #cd87aa;
   background: linear-gradient(90deg, transparent, #ae5b8588, transparent);
   content: '';
@@ -323,84 +325,84 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 
 .categoria {
   color: #f8b7d4;
-  font-size: .83rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  @apply [font-size:.83rem];
+  @apply [letter-spacing:.13em];
+  @apply [text-transform:uppercase];
 }
 
 .ficha h3 {
-  margin-top: .55rem;
-  font-size: clamp(2rem, 4vw, 3.6rem);
-  letter-spacing: -.045em;
-  line-height: 1;
+  @apply [margin-top:.55rem];
+  @apply [font-size:clamp(2rem,_4vw,_3.6rem)];
+  @apply [letter-spacing:-.045em];
+  @apply [line-height:1];
 }
 
 .descripcion {
-  max-width: 56ch;
-  margin-top: 1rem;
+  @apply [max-width:56ch];
+  @apply [margin-top:1rem];
   color: #f5dce9;
-  font-size: clamp(1.05rem, 1.7vw, 1.28rem);
-  line-height: 1.65;
+  @apply [font-size:clamp(1.05rem,_1.7vw,_1.28rem)];
+  @apply [line-height:1.65];
 }
 
 .detalle {
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  @apply [font-size:clamp(1.05rem,_1.4vw,_1.2rem)];
 }
 
 .detalle :deep(summary) {
-  width: fit-content;
-  padding: .35rem .2rem;
+  @apply [width:fit-content];
+  @apply [padding:.35rem_.2rem];
   color: #ffd0e5;
   font-family: Georgia, serif;
-  font-size: 1.25rem;
+  @apply [font-size:1.25rem];
 }
 
 .detalle :deep(p),
 .detalle :deep(figcaption) {
-  font-size: 1em;
-  line-height: 1.65;
+  @apply [font-size:1em];
+  @apply [line-height:1.65];
 }
 
 .detalle :deep(a) {
-  font-size: 1em;
+  @apply [font-size:1em];
 }
 
 .ficha-contenido {
-  display: grid;
-  gap: clamp(1rem, 2.5vw, 2rem);
+  @apply grid;
+  @apply [gap:clamp(1rem,_2.5vw,_2rem)];
 }
 
 .ficha-texto {
-  min-width: 0;
+  @apply min-w-0;
 }
 
 .ficha .detalle {
-  min-width: 0;
-  margin-top: 0;
-  padding: .75rem 1rem;
+  @apply min-w-0;
+  @apply [margin-top:0];
+  @apply [padding:.75rem_1rem];
   border: 1px solid #9e5e80;
   background: #1b111e;
 }
 
 .detalle :deep(p) {
-  max-width: 65ch;
+  @apply [max-width:65ch];
 }
 
 @media (min-width: 1024px) {
   .con-relato {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
+    @apply [grid-template-columns:minmax(0,_1fr)_minmax(0,_1fr)];
+    @apply items-start;
   }
 }
 
 .umbral {
-  display: grid;
-  flex: 1;
-  align-content: center;
-  justify-items: center;
-  gap: .85rem;
-  padding: clamp(1.5rem, 4vw, 3rem) 1rem;
-  text-align: center;
+  @apply grid;
+  @apply [flex:1];
+  @apply [align-content:center];
+  @apply [justify-items:center];
+  @apply [gap:.85rem];
+  @apply [padding:clamp(1.5rem,_4vw,_3rem)_1rem];
+  @apply text-center;
   background:
     radial-gradient(ellipse at 50% 60%, #492239, transparent 58%),
     repeating-linear-gradient(90deg, #180f1a 0 14px, #201223 14px 28px);
@@ -409,42 +411,42 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 .umbral h2 {
   color: #ffd0e5;
   font: bold clamp(2rem, 5vw, 4.5rem)/1 Georgia, serif;
-  text-wrap: balance;
+  @apply [text-wrap:balance];
 }
 
-.umbral p { max-width: 36ch; color: #f1cada; }
+.umbral p { @apply [max-width:36ch]; color: #f1cada; }
 
 .boton-entrada {
-  display: grid;
-  justify-items: center;
-  gap: .85rem;
-  margin-top: .35rem;
+  @apply grid;
+  @apply [justify-items:center];
+  @apply [gap:.85rem];
+  @apply [margin-top:.35rem];
   border-radius: .5rem;
-  padding: .35rem;
+  @apply [padding:.35rem];
   color: #ffe3ef;
-  cursor: pointer;
+  @apply cursor-pointer;
 }
 
 .portal {
-  display: grid;
-  place-items: center;
-  width: clamp(9rem, 25vh, 15rem);
-  aspect-ratio: 5 / 6;
+  @apply grid;
+  @apply [place-items:center];
+  @apply [width:clamp(9rem,_25vh,_15rem)];
+  @apply [aspect-ratio:5_/_6];
   border: 5px double #d98bb2;
   border-radius: 50% 50% 12% 12%;
   background: radial-gradient(ellipse at 50% 60%, #71425c, #250f23 75%);
   box-shadow: 0 0 0 4px #2a1428, 0 0 0 5px #9e6085;
 }
 
-.portal img { width: 74%; }
+.portal img { @apply [width:74%]; }
 
 .etiqueta-entrada {
   border: 1px solid #d88bb1;
   border-radius: .3rem;
-  padding: .65rem 1rem;
+  @apply [padding:.65rem_1rem];
   color: #301426;
   background: linear-gradient(#fad4e5, #d890b2);
-  font-weight: 700;
+  @apply [font-weight:700];
 }
 
 .boton-entrada:hover .portal { border-color: #ffcee5; }
@@ -452,23 +454,23 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
 .boton-entrada:focus-visible { outline: 2px solid #ffe0ef; outline-offset: 4px; }
 
 .boton-volver {
-  display: grid;
-  width: min(100%, 17rem);
-  justify-items: center;
-  gap: .65rem;
+  @apply grid;
+  @apply [width:min(100%,_17rem)];
+  @apply [justify-items:center];
+  @apply [gap:.65rem];
   border-radius: .4rem;
-  padding: .2rem;
+  @apply [padding:.2rem];
   color: #f6bed9;
-  cursor: pointer;
+  @apply cursor-pointer;
 }
 
 .boton-volver:hover .camafeo { border-color: #ffc4e0; }
-.boton-volver:hover .etiqueta-volver { text-decoration: underline; }
+.boton-volver:hover .etiqueta-volver { @apply [text-decoration:underline]; }
 .boton-volver:focus-visible { outline: 2px solid #ffe0ef; outline-offset: 4px; }
-.etiqueta-volver { font-size: .9rem; text-underline-offset: .2em; }
+.etiqueta-volver { @apply [font-size:.9rem]; @apply [text-underline-offset:.2em]; }
 
 .con-relato .descripcion {
-  text-align: justify;
+  @apply [text-align:justify];
   hyphens: auto;
 }
 </style>

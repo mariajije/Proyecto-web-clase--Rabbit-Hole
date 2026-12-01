@@ -45,76 +45,78 @@ const miruSorprendida = import.meta.env.BASE_URL + 'Miru/miru-sorprendida.png'
 </template>
 
 <style scoped>
+@reference "tailwindcss";
+
 .relato {
-  text-align: justify;
+  @apply [text-align:justify];
   hyphens: auto;
 }
 
 .pie-relato {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 1.55rem;
-  padding: 0 .3rem .35rem;
+  @apply flex;
+  @apply [justify-content:flex-end];
+  @apply [margin-top:1.55rem];
+  @apply [padding:0_.3rem_.35rem];
   border-bottom: 1px solid #ad6e9466;
 }
 
 .aviso {
-  position: relative;
-  display: flex;
-  align-items: center;
-  max-width: 100%;
-  gap: .3rem;
+  @apply relative;
+  @apply flex;
+  @apply items-center;
+  @apply [max-width:100%];
+  @apply [gap:.3rem];
   animation: miru-asoma .35s ease-out both;
 }
 
 .aviso span {
-  max-width: 20ch;
-  padding: .5rem .65rem;
+  @apply [max-width:20ch];
+  @apply [padding:.5rem_.65rem];
   border: 1px solid #bc7b9e;
   border-radius: .7rem .7rem .15rem .7rem;
   background: #48283f;
   color: #ffe3f0;
-  font-size: .9rem;
-  line-height: 1.35;
+  @apply [font-size:.9rem];
+  @apply [line-height:1.35];
 }
 
 
 .enlace-relato {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @apply flex;
+  @apply items-center;
+  @apply justify-center;
 
-  gap: .45rem;
+  @apply [gap:.45rem];
 }
 
 .miru-junto-al-boton {
-  position: relative;
-  z-index: 2;
-  pointer-events: none;
-  width: clamp(4rem, 11vw, 6rem);
-  flex: 0 0 auto;
-  transform: translate(-.3rem, -3.15rem) rotate(7deg) scale(1.3);
-  transform-origin: left center;
+  @apply relative;
+  @apply [z-index:2];
+  @apply pointer-events-none;
+  @apply [width:clamp(4rem,_11vw,_6rem)];
+  @apply [flex:0_0_auto];
+  @apply [transform:translate(-.3rem,_-3.15rem)_rotate(7deg)_scale(1.3)];
+  @apply [transform-origin:left_center];
 }
 
 @media (min-width: 1024px) {
   .enlace-relato {
-    display: grid;
+    @apply grid;
     container-type: inline-size;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    min-height: 4.4rem;
+    @apply [grid-template-columns:minmax(0,_1fr)_auto_minmax(0,_1fr)];
+    @apply [min-height:4.4rem];
   }
 
   .enlace-relato a {
-    grid-column: 2;
-    transform: translateX(calc((100% - 100cqw) / 2));
+    @apply [grid-column:2];
+    @apply [transform:translateX(calc((100%_-_100cqw)_/_2))];
   }
 
   .miru-junto-al-boton {
-    grid-column: 3;
-    width: clamp(6.25rem, 9vw, 8.75rem);
-    max-width: none;
-    margin-block: -1rem;
+    @apply [grid-column:3];
+    @apply [width:clamp(6.25rem,_9vw,_8.75rem)];
+    @apply [max-width:none];
+    @apply [margin-block:-1rem];
   }
 }
 
@@ -128,47 +130,47 @@ const miruSorprendida = import.meta.env.BASE_URL + 'Miru/miru-sorprendida.png'
 }
 
 .aviso span {
-  position: relative;
+  @apply relative;
 }
 
 .aviso span::after {
-  position: absolute;
-  right: -.34rem;
-  bottom: .55rem;
-  width: .65rem;
-  height: .65rem;
+  @apply absolute;
+  @apply [right:-.34rem];
+  @apply [bottom:.55rem];
+  @apply [width:.65rem];
+  @apply [height:.65rem];
   border-right: 1px solid #bc7b9e;
   border-top: 1px solid #bc7b9e;
   background: #48283f;
-  transform: rotate(45deg);
+  @apply [transform:rotate(45deg)];
   content: '';
 }
 
 @media (min-width: 1024px) {
   .pie-relato {
-    position: relative;
-    z-index: 1;
-    padding-inline-end: clamp(3.5rem, 6.5vw, 5.75rem);
+    @apply relative;
+    @apply [z-index:1];
+    @apply [padding-inline-end:clamp(3.5rem,_6.5vw,_5.75rem)];
   }
 
   .aviso span {
-  transform: translate(-2.5rem, 1rem);
+  @apply [transform:translate(-2.5rem,_1rem)];
   }
 }
 
 @media (min-width: 1024px) {
   .miru-junto-al-boton {
-   transform: translate(-2rem, -3rem) rotate(7deg) scale(1.36);
+   @apply [transform:translate(-2rem,_-3rem)_rotate(7deg)_scale(1.36)];
   }
 }
 
 .relato p:not(:first-child) {
   font-family: "Segoe Print", "Bradley Hand", Georgia, serif;
-  font-size: 0.92em;
-  font-weight: 400;
-  line-height: 1.7;
+  @apply [font-size:0.92em];
+  @apply [font-weight:400];
+  @apply [line-height:1.7];
   color: #ddcbd5;
-  text-align: left;
+  @apply text-left;
 }
 
 </style>
