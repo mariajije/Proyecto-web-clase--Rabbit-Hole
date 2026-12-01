@@ -33,7 +33,7 @@ const entradas = [
   {
     "titulo": "Maldiciones",
     "categoria": "Objetos y rituales",
-    "descripcion": "Una muñeca de trapo que, según sus dueñas, cambiaba de sitio. Un espejo al que alguien se asomó buscando una respuesta. Miru ha reunido nueve piezas de la colección de los Warren y de otros museos para seguir el rastro de las historias que las hicieron famosas. Al fondo quedan los rituales, las sesiones de espiritismo y el juego de Bloody Mary."
+    "descripcion": "Una muñeca de trapo que, según sus dueñas, cambiaba de sitio. Un espejo al que alguien se asomó buscando una respuesta. Miru ha reunido piezas de la colección de los Warren y siete objetos malditos de otros lugares para seguir el rastro de las historias que las hicieron famosas. Al fondo quedan los rituales, las sesiones de espiritismo y el juego de Bloody Mary."
   }
 ]
 const claveEntrada = 'rabbit-hole:entrada-abierta'
