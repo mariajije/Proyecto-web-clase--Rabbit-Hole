@@ -36,6 +36,11 @@ export const router = createRouter({
       component: () => import('../pages/senales-perdidas/SenalesPerdidas.vue'),
     },
     {
+      path: '/maldiciones',
+      name: 'maldiciones',
+      component: () => import('../pages/maldiciones/Maldiciones.vue'),
+    },
+    {
       path: '/:patchMatch(.*)',
       redirect: '/'
     }

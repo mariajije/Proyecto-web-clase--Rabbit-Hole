@@ -4,6 +4,7 @@ import BackroomsDetalle from './BackroomsDetalle.vue'
 import LugaresMalditosDetalle from './LugaresMalditosDetalle.vue'
 import LeyendasUrbanasDetalle from './LeyendasUrbanasDetalle.vue'
 import SenalesPerdidasDetalle from './SenalesPerdidasDetalle.vue'
+import MaldicionesDetalle from './MaldicionesDetalle.vue'
 const miruSaludando = `${import.meta.env.BASE_URL}Miru/miru-saludando.png`
 
 const miruEstrella = import.meta.env.BASE_URL + 'Miru/miru-estrella.png'
@@ -32,7 +33,7 @@ const entradas = [
   {
     "titulo": "Maldiciones",
     "categoria": "Objetos y rituales",
-    "descripcion": "Piezas a las que se atribuyen historias inquietantes, rituales y supersticiones."
+    "descripcion": "Una muñeca de trapo que, según sus dueñas, cambiaba de sitio. Un espejo al que alguien se asomó buscando una respuesta. Miru ha reunido nueve piezas de la colección de los Warren y de otros museos para seguir el rastro de las historias que las hicieron famosas. Al fondo quedan los rituales, las sesiones de espiritismo y el juego de Bloody Mary."
   }
 ]
 const claveEntrada = 'rabbit-hole:entrada-abierta'
@@ -111,7 +112,7 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
           </div>
 
           <article id="entrada-activa" :key="entradaActiva.titulo" class="ficha">
-            <div class="ficha-contenido" :class="{ 'con-relato': ['Los Backrooms', 'Lugares malditos', 'Leyendas urbanas', 'Señales perdidas'].includes(entradaActiva.titulo) }">
+            <div class="ficha-contenido" :class="{ 'con-relato': ['Los Backrooms', 'Lugares malditos', 'Leyendas urbanas', 'Señales perdidas', 'Maldiciones'].includes(entradaActiva.titulo) }">
               <div class="ficha-texto">
                 <p class="categoria">{{ entradaActiva.categoria }}</p>
                 <h3 aria-live="polite">{{ entradaActiva.titulo }}</h3>
@@ -125,6 +126,7 @@ const entradaActiva = computed(() => entradas[indiceActivo.value] ?? entradas[0]
               <LugaresMalditosDetalle v-else-if="entradaActiva.titulo === 'Lugares malditos'" class="detalle" />
               <LeyendasUrbanasDetalle v-else-if="entradaActiva.titulo === 'Leyendas urbanas'" class="detalle" />
               <SenalesPerdidasDetalle v-else-if="entradaActiva.titulo === 'Señales perdidas'" class="detalle" />
+              <MaldicionesDetalle v-else-if="entradaActiva.titulo === 'Maldiciones'" class="detalle" />
             </div>
           </article>
         </div>
