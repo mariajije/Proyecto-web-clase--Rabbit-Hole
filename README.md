@@ -1,4 +1,4 @@
-# Rabbit Hole · La Madriguera de Miru
+# Proyecto web de clase · Rabbit Hole — La Madriguera de Miru
 
 Rabbit Hole es un proyecto web sobre el folclore de internet y los relatos paranormales. Miru, la guía de la Madriguera, presenta cinco secciones: Los Backrooms, Lugares malditos, Leyendas urbanas, Señales perdidas y Maldiciones. Las fichas enlazan a las fuentes cuando están disponibles y distinguen los hechos documentados de los testimonios y las leyendas.
 
